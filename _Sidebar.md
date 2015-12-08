@@ -1,6 +1,6 @@
 * [[Home]]
 * [[Functionalities]]
-    * [Draw & Edit](../Functionalities#drawedit)
+    * [Draw & Edit](Functionalities#drawedit)
     * [Filter](../Functionalities#filter)
     * [Annotate](../Functionalities#annotate)
     * [Settings](../Functionalities#settings)
