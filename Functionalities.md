@@ -98,7 +98,7 @@ Clicking on the button for Subject, Predicate or Object will open a list with av
 `RightSideAisle` **`a` `Zone .`**  
 `Feature 123` **`a` `Painting .`**  
 In the Text tab it is possible to create new instances. To learn how to create new Instances, see Chapter <a href"#createInstance">Create an Instance</a>.  
-The **Predicate** list provides only predicates specified in the vocabulary. As a standard every vocabulary should contain `a` for classification, `note` to add notes for subjects and `prefLabel` (see <a href"#prefLabel">Preferred Labels</a>).  
+The **Predicate** list provides only predicates specified in the vocabulary. As a standard every vocabulary should contain `a` for classification, `note` to add notes for subjects and `prefLabel` (see <a href="#prefLabel">Preferred Labels</a>).  
 In the **Object** list can be chosen from four different tabs. The Feature and the Instance tabs are identic to the tabs for the Subject. The Class tab provides every class that was specified in the vocabulary as a class. In the Text tab you can now add every text you want as Object value. To set the text as value, click "Assign" after finishing the text.  
 
 
