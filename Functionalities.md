@@ -8,8 +8,6 @@ You can also watch the video tutorials to learn the basic functionalities of the
 
 <a name="drawedit"/>
 ### Draw and Edit mode
-
-Draw / Edit Mode  
 Within the Draw Tab you will find the geometry toolbar on the left side of the screen.  
 Every function is symbolized with an icon – If you don’t know the function behind an icon, hover the icon and wait for a tool tip to appear. Some of the functions can be invoked with keyboard shortcuts. This may speed up the workflow.  
 Note that the geometry toolbar does not always look the same. It offers different options according to your current task and will only show the available options. There are 4 different modes:  
@@ -90,6 +88,7 @@ With annotations semantic information can be stored in the form of triples. Trip
 `Feature 123` `locatedIn` `RightSideAisle .`  
 `Feature 123` `a` `Painting .`  
 The basis of annotations is a vocabulary that needs to be integrated into the Triplestore repository. (For more information about Triplestores and how to integrate and extend vocabularies, see [[Triplestore]]).  For Spatial Viewer demo versions simple vocabularies are provided ready to use. Every vocabulary for the Spatial Viewer holds predicates and classes. With components provided by the vocabulary, it is possible to create instances of a class, classify existing instances (like features) and to express relations between them.  
+**NOTE:** Triples can only be deleted in the Triplestore Workbench, so try to avoid incorrect and absurd triples. If you want to know how triples can be deleted, visit [[Triplestore]].  
 
 #### Creating an Annotation
 New triples can be created in the Annotate section that is available in the Draw Tab and the Query Tab.  
