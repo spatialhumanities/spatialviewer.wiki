@@ -1,3 +1,5 @@
+<a href="#eof">eof</a>
+
 # Project Integration
 Before you can start to build up a new Spatial Viewer Instance, you have to know there are three main components:  
 * The **Viewer** is the client component. <br>
@@ -72,24 +74,13 @@ square floorplan
 
 #### Project File (5.)
 <table>
-  <tr><td width="70">Processr: </td><td> CreateProjectXML </td></tr>
+  <tr><td width="70">Process: </td><td> CreateProjectXML </td></tr>
   <tr><td>Input:    </td><td> Intermediate ProjectXML(*.XML)</td></tr>
   <tr><td>Output:   </td><td> ProjectXML (*.XML)</td></tr>
   <tr><td>Parameter:</td><td> - </td></tr>
 </table>
-The Project File will contain all information about transformations, image and pointcloud pathes. To generate the Project File (ProjectXML) in this step, you need to manually generate a shortened Project File (Intermediate ProjectXML).  
-
-##### Transformation Parameters
-<table>
-  <tr><td width="70">Prozedur: </td><td> CycloneToIntermediateXML</td></tr>
-  <tr><td>Input:    </td><td> Cyclone Report ("Cyclone Registration Diagnostics") (*.TXT)</td></tr>
-  <tr><td>Output:   </td><td> Textdatei mit XML-Elementen (*.TXT) </td></tr>
-  <tr><td>Parameter:</td><td> - </td></tr>
-</table>  
-This process extracts the Transformation Parameters for the viewpoints from a Cyclone Report File. You will find this in the Registration window of Cyclone under "Registration >> Show Diagnostics...". Save it as TXT file to use it as Input File for this process.
-
-[Download or save the file from here.](https://raw.githubusercontent.com/spatialhumanities/spatialviewer/master/intermediate.xml)
-<a href="images/intermediate.xml" target="_blank">Click here to open or download this file.</a>
+The Project File will contain all information about transformations, image and pointcloud pathes. To generate the Project File (ProjectXML) in this step, you need to manually generate a shortened Project File (Intermediate ProjectXML). This is how the Intermediate ProjectXML looks like once it is ready for the next step:<br>
+[(Download or save the file here.)](https://raw.githubusercontent.com/spatialhumanities/spatialviewer/master/docu_code/intermediate.xml)
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <genericviewer version="0.1">
@@ -132,3 +123,8 @@ This process extracts the Transformation Parameters for the viewpoints from a Cy
 	</viewpoints>
 </genericviewer>
 ```
+The main tag ´´´xml <genericviewer>´´´
+
+
+
+<a name="eof"/>
