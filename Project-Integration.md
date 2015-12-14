@@ -237,7 +237,7 @@ Using both shorteners at once we are down to 2 lines (instead of 60 lines!):
 <remimg pano="cubic">http://ibr.spatialhumanities.de/pano/gamma/rem/$</remimg>
 <rgbimg pano="cubic">http://ibr.spatialhumanities.de/pano/gamma/rgb/$</rgbimg>
 ```
-**Remeber:** This short short form is only possible if the image file paths contain the viewpoint id and end with an index (_0, _1, _2,...).  
+**Remeber:** This short short form is only possible if the image file paths contain the viewpoint id and end with an index (`_0`, `_1`, `_2`,...).  
 
 
 
