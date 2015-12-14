@@ -133,4 +133,4 @@ This process extracts the Transformation Parameters for the viewpoints from a Cy
 </genericviewer>
 ```
 
-[[include path=images/projectxml/intermediate.xml]]
+[[include path=images/intermediate.xml]]
