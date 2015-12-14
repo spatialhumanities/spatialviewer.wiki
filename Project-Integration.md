@@ -88,8 +88,8 @@ The Project File will contain all information about transformations, image and p
 </table>  
 This process extracts the Transformation Parameters for the viewpoints from a Cyclone Report File. You will find this in the Registration window of Cyclone under "Registration >> Show Diagnostics...". Save it as TXT file to use it as Input File for this process.
 
-
-
+[Download or save the file from here.](https://raw.githubusercontent.com/spatialhumanities/spatialviewer/master/intermediate.xml)
+<a href="images/intermediate.xml" target="_blank">Click here to open or download this file.</a>
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <genericviewer version="0.1">
@@ -132,5 +132,3 @@ This process extracts the Transformation Parameters for the viewpoints from a Cy
 	</viewpoints>
 </genericviewer>
 ```
-
-[[include path=images/intermediate.xml]]
