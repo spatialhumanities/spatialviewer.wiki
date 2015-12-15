@@ -1,4 +1,3 @@
-<a name="top"/>  
 # Project Integration
 Before you can start to build up a new Spatial Viewer Instance, you have to know there are three main components:  
 * The **Viewer** is the client component. <br>
@@ -321,4 +320,4 @@ For the POST request you can use a browser addon like RESTClient for Firefox. In
 [[images/restclient.png]]
 
 
-<a href="#top">back to top</a>  
+<a href="#">back to top</a>  
