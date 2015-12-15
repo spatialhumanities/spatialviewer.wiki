@@ -293,7 +293,7 @@ Now, also the REST interface is available.
 #### Viewer
 Move the Viewer component to your server. But before, find the file `communicator.js` and substitute the URLs with your new URLs depending on the name of your spatialstore and where you will put the Viewer component.
 ```js
-GV.Config.SpatialcontextID = "gamma"; // Spatialcontext ID
+GV.Config.SpatialcontextID = "gamma"; // Spatialcontext ID, only necessary if theres >1 Spatialcontexts in the DB. Otherwise delete this line
 GV.Config.basicURL = "http://ibr.spatialhumanities.de/"; // some basic URL (optional)
 GV.Config.viewer = GV.Config.basicURL + "/spatialviewer/"; // URL of the Viewer
 GV.Config.spatialstore = GV.Config.basicURL + "spatialstore_foo/"; // URL of the Spatialstore
