@@ -1,6 +1,4 @@
-<a href="#eof">eof</a>  
 <a name="top"/>  
-
 # Project Integration
 Before you can start to build up a new Spatial Viewer Instance, you have to know there are three main components:  
 * The **Viewer** is the client component. <br>
@@ -8,26 +6,32 @@ It contains the visible part of the Spatial Viewer and communicates with the ser
 * The **Spatialstore** is the server component. <br>
 It processes the client requests, queries the databases (PostGIS and Triplestore), and generates the return values for the client. For historical reasons the PostGIS Database is part of the Spatialstore and holds all data but triples, pointclouds, and images. 
 * The **Triplestore** hold semantic data in the form of Triples. <br>
-It is described on Page [[Triplestore]], necessary steps for integration are described below.  
+It is described on Page [[Triplestore]].  
 
+This chapter describes <a href="#databasis">what data</a> is needed for project integration, <a href="#processing">how it is processed</a> and <a href="#integration">where to put files</a> to set a new instance of the Spatial Viewer.  
+
+
+<a name="databasis"/>
 ## Data Basis
 As a first step you need to process the data. The Spatial Viewer will need the following:  
   1. <a href="#rasteredpcs"> rastered pointclouds in PTG file format</a>,  
   1. <a href="#cubicpanos"> cubic remission panorama images</a>,  
   1. <a href="#cubicpanos"> cubic colored panorama images (optional)</a>,  
-  1. <a href="#rasteredpcs"> square floorplan (at least one)</a>,  
-  1. <a href="#rasteredpcs"> project file</a>.  
+  1. <a href="#floorplan"> square floorplan (at least one)</a>,  
+  1. <a href="#projectfile"> project file</a>.  
 
+<a name="processing"/>
+## Processing Steps
 To process your data it is recommended to use the tool IBRManager (https://github.com/spatialhumanities/ibr-manager). The processing steps are described below and visualized in this diagram:  
 <a href="images/spatialstore_dataprocessing.png" target="_blank">[[images/spatialstore_dataprocessing.png|width=500px]]</a>  
 
 In the IBRManager choose a process from the Process Selection list. The Info Box on the top describes what the selected process is for. Then, choose a Input File, the path for the Output File and start processing with the Start Button.  
 [[images/spatialstore_ibrmanager_eng.png|width=500px]]  
 
-### Processing Steps
+
 <a name="rasteredpcs"/>
-#### Rastered Pointclouds (1.)
-##### ... from PTG Files  
+### Rastered Pointclouds (1.)
+#### ... from PTG Files  
 <table>
   <tr><td width="70">Prozess: </td><td> PTGtoRasterPTG </td></tr>
   <tr><td>Input:    </td><td> PTG (*.PTG)</td></tr>
@@ -36,7 +40,7 @@ In the IBRManager choose a process from the Process Selection list. The Info Box
 </table>
 The Input file is a viewpoint based pointcloud from the TLS. In Cyclone it is possible to export it in the binary PTG file format. You can choose multiple Input Files. The Output Files will have the exact names, so you will need another path for the Output (e.g. new subfolder). The Parameter influences the pointcloud rastering and the resolution of the Remission Panorama Image in the next step. It is possible that there is not data for some raster cells. If this happens systematically the panorama image will have black crosshatch lines. Redo this step with different parameter values to avoid this.
 
-##### ... from XYZ Files
+#### ... from XYZ Files
 <table>
   <tr><td width="70">Process: </td><td> XYZtoRasterPTG </td></tr>
   <tr><td>Input:    </td><td> XYZ (*.XYZ)</td></tr>
@@ -47,7 +51,7 @@ It is not recommended to use one pointcloud for the whole model. If you still wa
 This Process examines which points are visible from the viewpoint and writes only this point to the Output File. The Parameter sets the resolution of the rastering. If the rastering is too dense (high parameter), also invisible points are written to the Output File. In the Remission Panorama Image (next step) your object looks glassy and will show hidden objects (right image below). Also, the measurements in the pointclouds will be faulty. To avoid this effect adapt the parameter iteratively.  
 [[images/transparent.png|width=200px]] [[images/transparent_not.png|width=200px]]  
 
-#### Remission Panorama Image
+### Remission Panorama Image
 <table>
   <tr><td width="70">Prozedur: </td><td> RasterPTGtoEquirectangular</td></tr>
   <tr><td>Input:    </td><td> RasterPTG (*.PTG)</td></tr>
@@ -57,7 +61,7 @@ This Process examines which points are visible from the viewpoint and writes onl
 This process creates full panorama images (equirectangular projection) from the viewpoint based pointclouds. The grey value of each pixel is derived from the remission value of the laserscan point. Per Input File one Output panorama File is generated with the resolution determined in the previous step. The Output Files of this step are Input Files for the next step.  
 
 <a name="cubicpanos"/>
-#### Cubic Panorama Images (2. & 3)
+### Cubic Panorama Images (2. & 3)
 <table>
   <tr><td width="70">Process: </td><td> EquirectangulartoCubic </td></tr>
   <tr><td>Input:    </td><td> Panorama (equirectangular projection) (*.PNG, *.JPG, ...)</td></tr>
@@ -69,11 +73,16 @@ For each input file the process creates six Cubic Panorama Images in the specifi
 The Output File "pano_2_1025.png" is the second image generated from the Input File "pano" with a size of 1024px`x`1024px.  
 Per input file up to 30 images will be generated.  
 
-#### Floorplan (4.)
-square floorplan 
+
+<a name="floorplan"/>
+### Floorplan (4.)
+In the Map section on the right of Draw and Query Tab a floorplan is displayed. It is recommended to use a (nearly) square floorplan. Otherwise the Spatial Viewer will skew the image.  
+You will also need parameters for a transformation from image coordinate system to viewpoint coordinate system. Alternatively, you can use three reference points with known coordinates in image coordinate system and viewpoint coordinate system. The points will be used to calculate transformation parameters on project integration.  
+You can also have multiple floorplans. For each one you will need transformation parameters or reference points.  
 
 
-#### Project File (5.)
+<a name="projectfile"/>
+### Project File (5.)
 <table>
   <tr><td width="70">Process: </td><td> CreateProjectXML </td></tr>
   <tr><td>Input:    </td><td> Intermediate ProjectXML(*.XML)</td></tr>
@@ -134,14 +143,15 @@ This is how the Intermediate ProjectXML looks like once it is ready for the next
 You can use the file above as a template and substitute the values.  
 The main XML tag `<genericviewer>` contains three sublevels, that need to be filled with data:
 
-##### Level `<spatialcontext>`
+#### Level `<spatialcontext>`
 This is a simple one. Fill `<name>`, `<place>` and `<date>` with appropriate values. 
 
-##### Level `<floorplans>`
+#### Level `<floorplans>`
 For the `<floorplan>` substitute the file path in `<filename>` with the filepath to your floorplan image and add a name for it in `<description>`.  
 Later, we want the viewpoint positions displayed in the Map, so we have to add `<transformation>` parameters. If you already know the 16 transformation parameters, simply substitute the values for the `params` attribute. It is also possible to use three reference points (e.g. the corners of the floorplans or viewpoint positions). The parameters will then be calculated automatically when the Project File is uploaded. To do so, you need coordinates of three reference points in image coordinate system and the viewpoint coordinate system. Then, follow the schema in the second `<floorplan>` example ("Stadtplan"). The attributes `cols` and `rows` represent the width and height of your image. `col1` and `row1` hold the image coordinates of the first reference point. `x1` and `y1` hold the coordinates of the first point in the viewpoint coordinate system. Fill in the values for two other points.  
+[[images/floorplan1.png|width=200px]] [[images/floorplan2.png|width=200px]] [[images/floorplan3.png|width=200px]]
 
-##### Level `<viewpoints>`
+#### Level `<viewpoints>`
 This level holds the transformation between viewpoints and panoramas, determines viewpoint names, and connects cubic panorama images with viewpoints.  
 
 The `<trans>` tags contain **transformations between viewpoints**. (In the example, the transformation in the first viewpoint (`gamma_01`), so this viewpoint is the origin of the coordinate system.) The parameters can be extracted from the Cyclone Report ("Cyclone Registration Diagnostics") with the IBRManager:
@@ -239,13 +249,76 @@ Using both shorteners at once we are down to 2 lines (instead of 60 lines!):
 <rgbimg pano="cubic">http://ibr.spatialhumanities.de/pano/gamma/rgb/$</rgbimg>
 ```
 **Remeber:** This short short form is only possible if the image file paths contain the viewpoint id and end with an index (`_0`, `_1`, `_2`,...).  
+_______________________________________
+Done? Now use IBRManager to create the ProjectXML from the Intermediate ProjectXML as described above!  
+Your ProjectXML should look similar to <a href="https://github.com/spatialhumanities/spatialviewer/blob/master/docu_code/ProjectXML.xml" target="_blank">this</a> now.
+_______________________________________
+
+## Triplestore
+For a new instance of the Spatial Viewer you will need to install OpenRDF Sesame (http://rdf4j.org/) on your server.  
+After you developed a vocabulary according to the guidelines described in [[Triplestore Vocabulary|Triplestore#vocabulary]], go  to the [[Sesame Workbench|Triplestore#sesame-workbench]] and add your vocabulary to a new repository.
 
 
+<a name="integration"/>
+## Project Integration
+### Component Integration
+As a basis you need to put the client and server components to the server. Before, some changes are necessary:  
+
+#### Spatialstore
+You need to create a PostGIS database first. No need to create tables.  
+In the code for the server component Spatialstore some configurations have to be changed for your project. Find the file 
+`config.properties` and set the values for the pointcloud path (`pointcloudpath`). `screenshotpath` is the path where the feature screenshots will be saved. Insert the database connection parameters (`db_*`) and the URLs in the following block (`gv_*`). The last block contains the Triplestore Information, so insert URLs for Sesame, Workbench, and the repository name this Spatial Viewer instance should use.
+```properties
+pointcloudpath=/tmp/pc/
+screenshotpath=/tmp/screenshot/
+
+db_host=localhost
+db_port=5432
+db_database=fubar_db
+db_user=fubar_user
+db_password=fubar_pw
+
+gv_host=http://ibr.spatialhumanities.de
+gv_viewer=http://ibr.spatialhumanities.de/spatialviewer
+gv_rest=http://ibr.spatialhumanities.de/spatialstore_foo/rest
+gv_openid=http://ibr.spatialhumanities.de/spatialstore_foo/openid
+gv_viewerjsp=http://ibr.spatialhumanities.de/spatialviewerviewer/index.jsp
+
+ts_sesame=http://ibr.spatialhumanities.de/openrdf-sesame/
+ts_workbench=http://ibr.spatialhumanities.de/openrdf-workbench/
+rep_id=fubar_repo
+```
+Almost done: Build the project, rename the `war` file (`ibr-0.7.war` to whatever your Spatialstore's name shall be and what you used in the `config.properties`, e.g. `spatialstore_foo`) and deploy it on the server.  
+Now, also the REST interface is available.
+
+#### Viewer
+Move the Viewer component to your server. But before, find the file `communicator.js` and substitute the URLs with your new URLs depending on the name of your spatialstore and where you will put the Viewer component.
+```js
+GV.Config.basicURL = "http://ibr.spatialhumanities.de/"; // some basic URL (optional)
+GV.Config.viewer = GV.Config.basicURL + "/spatialviewer/"; // URL of the Viewer
+GV.Config.spatialstore = GV.Config.basicURL + "spatialstore_foo/"; // URL of the Spatialstore
+```
+If Issue #5 was not solved yet, it is recommended (not necessary) to substitute the right values in the `metadata.js`:
+```js
+this.date = "2013-05-24";
+this.coordinate = "50° 6′ 40″ N, 7° 43′ 17″ E";
+this.coordsystem = "WGS84";
+this.workbench = "http://ibr.spatialhumanities.de/openrdf-workbench/"; // URL for your Sesame Workbench
+this.repository = "fubar_repo"; // name of the Triplestore Repository
+```
+
+### Data Integration
+* Move the **Floorplan**(s) to the path(s) you used in the `<floorplan>` tag(s) of the ProjectXML.  
+* Move the **Processed Pointclouds** in PTG file format to the path you used in the `<pgtfile>` tag of the ProjectXML.  
+* Move the **Cubic Panorama Images** to the paths you used in the `<remimg>` and `<rgbimg>` tags of the ProjectXML.  
+* Create a new **Triplestore Repository** and add the **Vocabulary**.
+* Upload the **Project File (ProjectXML)**.  
+
+### Project File Integration
+The ProjectXML will be sent to the server using th eREST interface and a POST request.  
+The REST interface is available when your Spatialstore was deployed on the server, e.g. on `http://ibr.spatialhumanities.de/spatialstore_foo/rest`.  
+For the POST request you can use a browser addon like RESTClient for Firefox. In the body add the parameter `projectXML` with the full ProjectXML as value:  
+[[images/restclient.png]]
 
 
-
-
-
-
-<a href="#top">top</a>  
-<a name="eof"/>
+<a href="#top">back to top</a>  
