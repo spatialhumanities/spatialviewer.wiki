@@ -90,7 +90,7 @@ You can also have multiple floorplans. For each one you will need transformation
 </table>
 The Project File will contain all information about transformations, image and pointcloud pathes. To generate the Project File (ProjectXML) in this step, you need to manually generate a shortened Project File (Intermediate ProjectXML).  
 This is how the Intermediate ProjectXML looks like once it is ready for the next step:<br>
-[(Download or save the file here.)](https://raw.githubusercontent.com/spatialhumanities/spatialviewer/master/docu_code/intermediate.xml)
+[(Download or save the file here.)](https://raw.githubusercontent.com/spatialhumanities/spatialviewer/master/examples/intermediate.xml)
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <genericviewer version="0.1">
@@ -250,7 +250,7 @@ Using both shorteners at once we are down to 2 lines (instead of 60 lines!):
 **Remeber:** This short short form is only possible if the image file paths contain the viewpoint id and end with an index (`_0`, `_1`, `_2`,...).  
 _______________________________________
 Done? Now use IBRManager to create the ProjectXML from the Intermediate ProjectXML as described above!  
-Your ProjectXML should look similar to <a href="https://github.com/spatialhumanities/spatialviewer/blob/master/docu_code/ProjectXML.xml" target="_blank">this</a> now.
+Your ProjectXML should look similar to <a href="https://github.com/spatialhumanities/spatialviewer/blob/master/examples/ProjectXML.xml" target="_blank">this</a> now.
 _______________________________________
 
 ## Triplestore
