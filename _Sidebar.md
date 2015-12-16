@@ -15,4 +15,4 @@
     * [Data Basis](Project-Integration#data-basis) 
     * [Processing Steps](Project-Integration#processing-steps) 
     * [Triplestore](Project-Integration#triplestore) 
-    * [Data Basis](Project-Integration#Ppoject-integration) 
+    * [Project Integration](Project-Integration#project-integration) 
