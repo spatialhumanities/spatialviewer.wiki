@@ -1,5 +1,6 @@
 ## TEST SECTION
 **Nothing to see here.**  
+<a href="https://raw.githubusercontent.com/spatialhumanities/spatialviewer/master/docu_code/intermediate.xml" target="_blank">test raw file in new window</a>
 
 internal links: <a href="#testchapter">jump to test chapter</a>
 

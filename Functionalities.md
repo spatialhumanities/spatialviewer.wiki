@@ -86,7 +86,7 @@ With annotations semantic information can be stored in the form of triples. Trip
 `RightSideAisle` `a` `Zone .`  
 `RightSideAisle` `partOf` `ChurchOberwesel .`  
 `Feature 123` `locatedIn` `RightSideAisle .`  
-`Feature 123` `a` `Painting .`  
+`Feature 123` `a` `Painting .`
 The basis of annotations is a vocabulary that needs to be integrated into the Triplestore repository. (For more information about Triplestores and how to integrate and extend vocabularies, see [[Triplestore]]).  For Spatial Viewer demo versions simple vocabularies are provided ready to use. Every vocabulary for the Spatial Viewer holds predicates and classes. With components provided by the vocabulary, it is possible to create instances of a class, classify existing instances (like features) and to express relations between them.  
 **NOTE:** Triples can only be deleted in the Triplestore Workbench, so try to avoid incorrect and absurd triples. If you want to know how triples can be deleted, visit [[Triplestore]].  
 
