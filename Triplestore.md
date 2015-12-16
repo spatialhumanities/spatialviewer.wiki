@@ -19,7 +19,7 @@ The following chapters show the structures of the vocabularies in the Spatial Vi
 How you can integrate your own vocabulary or extend an existing one is described in <a href="#SesameWorkbench">Sesame Workbench</a>
 
 #### Classes
-The structure of the vocabulary for classes is guided by "SKOS Simple Knowledge Organization System" (http://www.w3.org/2004/02/skos/). Here, a vocabulary always is a `skos:ConceptScheme` (l.9) and is assigned to a spatialcontext (l.10). Each class (Class1, Class2...) is a `skos:Concept`, is assigned to the vocabulary and - as a `skos:Concept` - also has preferred label (`skos:prefLabel`) (ll.12-26). The label will be displayed in the Spatial Viewer instead of the whole URI. To create subclasses (like SubClass1) the predicates `skos:broader` and `skos:narrower` are used (ll.27-28).  
+The structure of the vocabulary for classes is guided by "SKOS Simple Knowledge Organization System" (http://www.w3.org/2004/02/skos/). Here, a vocabulary always is a `skos:ConceptScheme` (l.9) and is assigned to a spatialcontext (l.10). Each class (Class1, Class2...) is a `skos:Concept`, is assigned to the vocabulary and - as a `skos:Concept` - also has preferred label (`skos:prefLabel`) (ll.12-26). The label will be displayed in the Spatial Viewer instead of the whole URI. To create subclasses (like SubClass1) the unidirectional predicates `skos:broader` and `skos:narrower` are used (ll.27-28).  
 Be sure to use `skos:ConceptScheme`, `skos:Concept`, `skos:inScheme`, `skos:prefLabel`, `rdf:type` and `sh:ConceptScheme` in your own vocabulary.
 
 [[/images/classes_generic.png|width=200px]] 
