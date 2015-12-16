@@ -9,12 +9,10 @@
     * [Login](Functionalities#login)
 * [[Triplestore]]
     * [Vocabulary](Triplestore#Vocabulary)
-    * [Classes](Triplestore#Classes)
-    * [Predicates](Triplestore#Predicates)
-    * [Sesame Workbench](Triplestore#Sesame-Workbench)
-        * [Integrating Vocabulary](Triplestore#Integrating-vocabulary)
+    * [Sesame Workbench](Triplestore#sesame-workbench)
+        * [Integrating Vocabulary](Triplestore#integrating-vocabulary)
 * [[Project Integration]]
-    * [Data Basis](Project-Integration#Data-Basis) 
-    * [Processing Steps](Project-Integration#Processing-Steps) 
-    * [Triplestore](Project-Integration#Triplestore) 
-    * [Data Basis](Project-Integration#Project-Integration) 
+    * [Data Basis](Project-Integration#data-basis) 
+    * [Processing Steps](Project-Integration#processing-steps) 
+    * [Triplestore](Project-Integration#triplestore) 
+    * [Data Basis](Project-Integration#Ppoject-integration) 
