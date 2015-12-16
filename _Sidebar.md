@@ -10,7 +10,7 @@
 * [[Triplestore]]
     * [Vocabulary](Triplestore#Vocabulary)
     * [Sesame Workbench](Triplestore#sesame-workbench)
-        * [Integrating Vocabulary](Triplestore#integrating-vocabulary)
+        * [Integrating Vocabulary](Triplestore#sesame-workbench)
 * [[Project Integration]]
     * [Data Basis](Project-Integration#data-basis) 
     * [Processing Steps](Project-Integration#processing-steps) 
